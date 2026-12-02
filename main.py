@@ -27,6 +27,7 @@ class Employee(BaseModel):
     department: str
 
 
+#Created Api to add employee details 
 @app.post("/employees")
 def add_employee(employee: Employee):
 
@@ -57,7 +58,7 @@ def add_employee(employee: Employee):
     return {"message": "Employee added successfully"}
 
 
-
+#Created Api to read employee details by employee id 
 @app.get("/employees/{employee_id}")
 def get_employee_by_id(employee_id: int):
 
@@ -79,6 +80,7 @@ def get_employee_by_id(employee_id: int):
 
     return employee
 
+#Created Api to update employee details 
 @app.put("/employees/{employee_id}")
 def update_employee(employee_id: int, employee: Employee):
 
@@ -116,7 +118,7 @@ def update_employee(employee_id: int, employee: Employee):
         return {"message": "Employee not found"}
 
 
-
+#Created Api to delete employee details by employee id 
 @app.delete("/employees/{employee_id}")
 def delete_employee(employee_id: int):
 
@@ -141,6 +143,7 @@ def delete_employee(employee_id: int):
         return {"message": "Employee not found"}
 
 
+#Created Api to list all employee details
 @app.get("/employees")
 def get_all_employees():
 
